@@ -475,6 +475,12 @@ if(!window.scriptRemoteHasRun) {
 					'body.dark-mode .rem-button.btn:not(.on):not(.off):not(.unknown):not(.btn-warning):hover { background-color: #3a3b3c !important; color: #ffffff !important; }',
 					'body.dark-mode .display .btn, body.dark-mode a.btn.button { background-color: #2e3033 !important; color: #e4e6eb !important; border-color: #44474d !important; }',
 					'body.dark-mode .display .btn:hover, body.dark-mode a.btn.button:hover { background-color: #3a3b3c !important; color: #ffffff !important; }',
+					// The Coop tab's Outside / Inside / Coop are div.display.btn themselves (not a .btn inside .display),
+					// and their label is a plain <a>, which still carries the template's dark blue link colour.
+					'body.dark-mode .display.btn, body.dark-mode .display.button { background-color: #2e3033 !important; color: #e4e6eb !important; border-color: #44474d !important; }',
+					'body.dark-mode .display.btn:hover, body.dark-mode .display.button:hover { background-color: #3a3b3c !important; color: #ffffff !important; }',
+					'body.dark-mode .display a { color: #e4e6eb !important; text-decoration: none !important; }',
+					'body.dark-mode .display a:hover { color: #ffffff !important; }',
 					'body.dark-mode .dropdown-menu, body.dark-mode ul.btndropdown { background-color: #242526 !important; border: 1px solid #3e4042 !important; }',
 					'body.dark-mode .dropdown-menu a, body.dark-mode .dropdown-item, body.dark-mode ul.btndropdown li a { background-color: #242526 !important; color: #e4e6eb !important; }',
 					'body.dark-mode .dropdown-menu a:hover, body.dark-mode .dropdown-item:hover, body.dark-mode ul.btndropdown li a:hover { background-color: #3a3b3c !important; color: #ffffff !important; }',
