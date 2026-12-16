@@ -13,9 +13,7 @@ if(!window.scriptRemoteHasRun) {
 			'timer' : false,
 			'timerDelay' : 0,
 			'repeattimer' : false,
-			'pollInFlight' : false,
-			'darkStartHour' : 19,
-			'darkEndHour' : 7
+			'pollInFlight' : false
 	};
 
 	var isMobile = {
@@ -91,6 +89,15 @@ if(!window.scriptRemoteHasRun) {
 		}
 
 		checkAndApplyTheme();
+
+		// The system theme can change while the page is open (scheduled dark mode),
+		// so follow it rather than only reading it at load.
+		if (window.matchMedia) {
+			var darkQuery = window.matchMedia('(prefers-color-scheme: dark)');
+			var onSchemeChange = function () { checkAndApplyTheme(); };
+			if (darkQuery.addEventListener) darkQuery.addEventListener('change', onSchemeChange);
+			else if (darkQuery.addListener) darkQuery.addListener(onSchemeChange);
+		}
 		refreshDiv(true, true);
 
 		// regular down when up as well (cam move)
@@ -431,13 +438,10 @@ if(!window.scriptRemoteHasRun) {
 		if (themeParam === 'dark') return true;
 		if (themeParam === 'light') return false;
 
-		var currentHour = new Date().getHours();
-		if (VloRemote.darkStartHour > VloRemote.darkEndHour) {
-			// Night spans midnight (e.g. 19:00 to 07:00)
-			return (currentHour >= VloRemote.darkStartHour || currentHour < VloRemote.darkEndHour);
-		} else {
-			return (currentHour >= VloRemote.darkStartHour && currentHour < VloRemote.darkEndHour);
-		}
+		// Follow the device's own light/dark setting, not the clock: a phone in dark
+		// mode should not turn light at 07:00 because of the hour.
+		if (window.matchMedia) return window.matchMedia('(prefers-color-scheme: dark)').matches;
+		return false;
 	}
 
 	function applyDarkMode(isDark) {
